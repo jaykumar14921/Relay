@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-surface: #ffffff;
+  --color-danger: #a52f37;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --color-ink: #172039;
+  --color-muted: #525e74;
+  --color-canvas: #f5f7fb;
+  --color-line: #dce3ee;
+  --color-rail: #111a2e;
+  --color-brand: #2e49d9;
+  --color-team: #edf0ff;
+  --color-team-ink: #343d9b;
+  --color-client: #fff1db;
+  --color-client-ink: #854708;
+  --color-done: #e2f6ed;
+  --color-done-ink: #146747;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-sm text-ink;
+  }
+  button:not(:disabled), select {
+    cursor: pointer;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
