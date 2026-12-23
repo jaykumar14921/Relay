@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react'
+import Mascot from './Mascot'
 
 const paths = {
   logo: 'M5 7l7-4 7 4v10l-7 4-7-4z M5 7l7 4 7-4m-7 4v10',
@@ -160,8 +161,8 @@ const touchpoints: { initials: string; title: string; text: string; detail: stri
   { initials: 'JL', title: 'Jordan updated a proposal', text: 'Northstar Studio · 2 hours ago', detail: 'Phase two now includes campaign templates and social assets.', color: 'bg-[#e8eeff] text-[#3248a2] dark:bg-[#151c35] dark:text-[#a7b9ff]' },
 ]
 
-function Heading({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
-  return <div><p className="text-xs font-extrabold tracking-[.14em] text-muted uppercase">{eyebrow}</p><h1 className="mt-1.5 font-display text-[32px] leading-[1.15] font-extrabold tracking-[-.045em] sm:text-[38px]">{title}</h1><div className="mt-2 text-muted">{children}</div></div>
+function Heading({ eyebrow, title, after, children }: { eyebrow: string; title: string; after?: ReactNode; children: ReactNode }) {
+  return <div><p className="text-xs font-extrabold tracking-[.14em] text-muted uppercase">{eyebrow}</p><div className="mt-1.5 flex items-center gap-2.5"><h1 className="font-display text-[32px] leading-[1.15] font-extrabold tracking-[-.045em] sm:text-[38px]">{title}</h1>{after}</div><div className="mt-2 text-muted">{children}</div></div>
 }
 
 function Home({ work, showCall, select, countdown, time, editor, moment }: { work: Work[]; showCall: () => void; select: (item: Work) => void; countdown: string; time: string; editor: boolean; moment: Date }) {
@@ -174,7 +175,7 @@ function Home({ work, showCall, select, countdown, time, editor, moment }: { wor
   ] as const
   return <div className="grid gap-5">
     <div className="flex flex-wrap items-end justify-between gap-3 pb-0.5">
-      <Heading eyebrow="Workspace overview" title="Hello, Alex.">{editor ? 'Here’s what needs your attention across Projects and Clients.' : 'Here’s what needs your attention across the studio today.'}</Heading>
+      <Heading eyebrow="Workspace overview" title="Hello, Alex."  after={<Mascot className="size-12 sm:size-14" />}>{editor ? 'Here’s what needs your attention across Projects and Clients.' : 'Here’s what needs your attention today.'}</Heading>
       <span className="mb-0.5 inline-flex min-h-9 items-center gap-2 rounded-lg border border-line bg-surface px-3 font-semibold text-muted"><Icon name="calendar" size={16} />{new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(moment)}</span>
     </div>
     <CallCard onOpen={showCall} countdown={countdown} time={time} />
