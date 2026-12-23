@@ -25,6 +25,8 @@ const paths = {
   menu: 'M4 6h16M4 12h16M4 18h16',
   chat: 'M21 4H3v13h5l4 4v-4h9z M7 9h10m-10 4h6',
   bolt: 'm13 2-9 12h7l-1 8 10-12h-7z',
+  sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
   switch: 'm8 9 4-4 4 4m-8 6 4 4 4-4',
 } as const
 
@@ -34,11 +36,11 @@ function Icon({ name, size = 18, className = '' }: { name: IconName; size?: numb
 }
 
 const areas = [
-  { name: 'Projects', icon: 'projects', tint: 'bg-[#edf0ff] text-[#3848ab]', description: 'Deliverables, reviews, and milestones across the studio.' },
-  { name: 'Clients', icon: 'clients', tint: 'bg-[#e8f3ff] text-[#245781]', description: 'Client conversations and decisions in one place.' },
-  { name: 'Finance', icon: 'finance', tint: 'bg-[#e5f5ec] text-[#226448]', description: 'Invoices, purchase orders, and billing follow-ups.' },
-  { name: 'Hiring', icon: 'hiring', tint: 'bg-[#fff0e7] text-[#99471c]', description: 'Staffing decisions, candidates, and interviews.' },
-  { name: 'Sales', icon: 'sales', tint: 'bg-[#f4eaff] text-[#753694]', description: 'Proposals, renewals, and upcoming opportunities.' },
+  { name: 'Projects', icon: 'projects', tint: 'bg-[#edf0ff] text-[#3848ab] dark:bg-[#171a33] dark:text-[#aab4ff]', description: 'Deliverables, reviews, and milestones across the studio.' },
+  { name: 'Clients', icon: 'clients', tint: 'bg-[#e8f3ff] text-[#245781] dark:bg-[#0f2231] dark:text-[#8fcaf5]', description: 'Client conversations and decisions in one place.' },
+  { name: 'Finance', icon: 'finance', tint: 'bg-[#e5f5ec] text-[#226448] dark:bg-[#0f261b] dark:text-[#85d6ac]', description: 'Invoices, purchase orders, and billing follow-ups.' },
+  { name: 'Hiring', icon: 'hiring', tint: 'bg-[#fff0e7] text-[#99471c] dark:bg-[#2c180d] dark:text-[#f5ae85]', description: 'Staffing decisions, candidates, and interviews.' },
+  { name: 'Sales', icon: 'sales', tint: 'bg-[#f4eaff] text-[#753694] dark:bg-[#24132e] dark:text-[#d6a5ee]', description: 'Proposals, renewals, and upcoming opportunities.' },
 ] as const
 
 type Area = typeof areas[number]['name']
@@ -61,14 +63,14 @@ const initial: Work[] = [
 ]
 
 const status = {
-  team: { text: 'Waiting on us', style: 'bg-team text-team-ink' },
+  team: { text: 'Waiting on us', style: 'bg-team text-team-ink dark:bg-[#1a1c36] dark:text-[#b4bcff]' },
   client: { text: 'Waiting on client', style: 'bg-client text-client-ink' },
   done: { text: 'Resolved', style: 'bg-done text-done-ink' },
 } as const
 const areaFor = (name: Area) => areas.find(area => area.name === name)!
 
 function Button({ children, variant = 'secondary', className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'light' | 'quiet' }) {
-  const styles = { primary: 'bg-brand text-white hover:bg-[#243bb6]', secondary: 'border border-line bg-surface hover:bg-canvas', light: 'bg-white text-[#253bb4] hover:bg-[#edf1ff]', quiet: 'text-brand hover:bg-team' }
+  const styles = { primary: 'bg-brand text-white hover:bg-[#243bb6]', secondary: 'border border-line bg-surface hover:bg-canvas dark:hover:bg-hover', light: 'bg-white text-[#253bb4] hover:bg-[#edf1ff] dark:text-black dark:hover:bg-[#d4d4d4]', quiet: 'text-brand hover:bg-team' }
   return <button type="button" className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:bg-line disabled:text-muted ${styles[variant]} ${className}`} {...props}>{children}</button>
 }
 
@@ -81,7 +83,7 @@ function Tag({ value }: { value: keyof typeof status }) {
 }
 
 function Card({ children, className = '', surface = 'standard' }: { children: ReactNode; className?: string; surface?: 'standard' | 'hero' | 'tint' }) {
-  const surfaces = { standard: 'border border-line bg-surface', hero: 'bg-[#2d45cf] text-white', tint: 'border border-brand/30 bg-team' }
+  const surfaces = { standard: 'border border-line bg-surface', hero: 'bg-[#2d45cf] text-white dark:border dark:border-line dark:bg-surface', tint: 'border border-brand/30 bg-team' }
   return <div className={`min-w-0 rounded-xl ${surfaces[surface]} ${className}`}>{children}</div>
 }
 
@@ -102,7 +104,7 @@ function Tabs({ options, value, onChange, label }: { options: readonly string[];
     e.preventDefault()
     onChange(options[next])
     document.getElementById(`${id}-${next}`)?.focus()
-  }}>{options.map((option, index) => <button type="button" key={option} id={`${id}-${index}`} role="tab" aria-selected={value === option} tabIndex={value === option ? 0 : -1} onClick={() => onChange(option)} className={`min-h-11 rounded-lg px-3 font-bold ${value === option ? 'bg-team text-team-ink' : 'text-muted hover:bg-canvas'}`}>{option}</button>)}</div>
+  }}>{options.map((option, index) => <button type="button" key={option} id={`${id}-${index}`} role="tab" aria-selected={value === option} tabIndex={value === option ? 0 : -1} onClick={() => onChange(option)} className={`min-h-11 rounded-lg px-3 font-bold ${value === option ? 'bg-team text-team-ink' : 'text-muted hover:bg-canvas dark:hover:bg-hover'}`}>{option}</button>)}</div>
 }
 
 function AreaIcon({ area }: { area: Area }) {
@@ -111,7 +113,7 @@ function AreaIcon({ area }: { area: Area }) {
 }
 
 function TableRow({ item, onOpen }: { item: Work; onOpen: (item: Work) => void }) {
-  return <li className="border-t border-line first:border-t-0"><button type="button" onClick={() => onOpen(item)} className="grid min-h-[66px] w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-canvas focus-visible:outline-offset-[-3px] sm:px-5">
+  return <li className="border-t border-line first:border-t-0"><button type="button" onClick={() => onOpen(item)} className="grid min-h-[66px] w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-2.5 text-left hover:bg-canvas dark:hover:bg-hover focus-visible:outline-offset-[-3px] sm:px-5">
     <AreaIcon area={item.area} />
     <span className="min-w-0"><span className="block font-bold leading-snug">{item.title}</span><span className="mt-0.5 block text-sm text-muted">{item.area} <span aria-hidden="true">·</span> {item.account}</span></span>
     <Icon name="right" size={16} className="col-start-3 row-start-1 text-muted min-[550px]:hidden" />
@@ -124,7 +126,7 @@ function matchesFilter(item: Work, filter: string) {
 }
 
 function OrbitalArt() {
-  return <svg aria-hidden="true" viewBox="0 0 530 232" fill="none" className="pointer-events-none absolute inset-y-0 right-0 hidden h-full w-[52%] min-w-[490px] md:block" preserveAspectRatio="xMaxYMid slice">
+  return <svg aria-hidden="true" viewBox="0 0 530 232" fill="none" className="pointer-events-none absolute inset-y-0 right-0 dark:grayscale dark:opacity-40 hidden h-full w-[52%] min-w-[490px] md:block" preserveAspectRatio="xMaxYMid slice">
     <defs>
       <linearGradient id="orbits" x1="80" y1="220" x2="460" y2="15" gradientUnits="userSpaceOnUse"><stop stopColor="#a5b5ff" stopOpacity="0" /><stop offset=".56" stopColor="#a5b5ff" stopOpacity=".48" /><stop offset="1" stopColor="#d9dfff" stopOpacity=".76" /></linearGradient>
       <radialGradient id="halo"><stop stopColor="#8799ff" stopOpacity=".34" /><stop offset="1" stopColor="#8799ff" stopOpacity="0" /></radialGradient>
@@ -143,7 +145,7 @@ function CallCard({ onOpen, countdown, time }: { onOpen: () => void; countdown: 
   return <Card surface="hero" className="relative isolate overflow-hidden">
     <OrbitalArt />
     <div className="relative px-5 py-6 sm:px-7">
-      <div className="flex flex-wrap items-center gap-2.5"><span className="inline-flex items-center gap-1.5 rounded-full bg-[#e9edff] px-2.5 py-1 text-xs font-extrabold tracking-wide text-[#293ca6]"><Icon name="video" size={14} /> NEXT CLIENT CALL</span><span className="flex items-center gap-1.5 font-semibold text-[#f0f3ff]"><Icon name="clock" size={15} />{countdown}</span></div>
+      <div className="flex flex-wrap items-center gap-2.5"><span className="inline-flex items-center gap-1.5 rounded-full bg-[#e9edff] dark:bg-[#222] dark:text-[#eee] px-2.5 py-1 text-xs font-extrabold tracking-wide text-[#293ca6]"><Icon name="video" size={14} /> NEXT CLIENT CALL</span><span className="flex items-center gap-1.5 font-semibold text-[#f0f3ff]"><Icon name="clock" size={15} />{countdown}</span></div>
       <h2 className="mt-3 font-display text-2xl font-extrabold tracking-[-0.035em] sm:text-[30px]">{client} check-in</h2>
       <p className="mt-1 text-[#f0f3ff]">Today at {time} <span className="mx-1" aria-hidden="true">·</span> Sophie Chen and the Relay team</p>
       <figure className="mt-3 md:max-w-[50%]"><figcaption className="text-sm">Last thing {client} said, 25 minutes ago</figcaption><blockquote className="mt-1 font-bold">{touchpoints[0].detail}</blockquote></figure>
@@ -153,9 +155,9 @@ function CallCard({ onOpen, countdown, time }: { onOpen: () => void; countdown: 
 }
 
 const touchpoints: { initials: string; title: string; text: string; detail: string; color: string }[] = [
-  { initials: 'SC', title: 'Sophie Chen sent a message', text: 'Northstar Studio · 25 minutes ago', detail: '“Can we bring the launch forward a week? Let’s walk through what’s ready on our call.”', color: 'bg-[#eae4ff] text-[#583699]' },
-  { initials: 'MR', title: 'Mia added a project update', text: 'Northstar Studio · 1 hour ago', detail: 'The revised homepage concepts are ready for internal review.', color: 'bg-[#dff3ed] text-[#236550]' },
-  { initials: 'JL', title: 'Jordan updated a proposal', text: 'Northstar Studio · 2 hours ago', detail: 'Phase two now includes campaign templates and social assets.', color: 'bg-[#e8eeff] text-[#3248a2]' },
+  { initials: 'SC', title: 'Sophie Chen sent a message', text: 'Northstar Studio · 25 minutes ago', detail: '“Can we bring the launch forward a week? Let’s walk through what’s ready on our call.”', color: 'bg-[#eae4ff] text-[#583699] dark:bg-[#1d1633] dark:text-[#c3adf5]' },
+  { initials: 'MR', title: 'Mia added a project update', text: 'Northstar Studio · 1 hour ago', detail: 'The revised homepage concepts are ready for internal review.', color: 'bg-[#dff3ed] text-[#236550] dark:bg-[#0e271f] dark:text-[#84d5bb]' },
+  { initials: 'JL', title: 'Jordan updated a proposal', text: 'Northstar Studio · 2 hours ago', detail: 'Phase two now includes campaign templates and social assets.', color: 'bg-[#e8eeff] text-[#3248a2] dark:bg-[#151c35] dark:text-[#a7b9ff]' },
 ]
 
 function Heading({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
@@ -233,11 +235,11 @@ function AreaPage({ area, work, select, showCall }: { area: Area; work: Work[]; 
   </div>
 }
 
-function DesignSystem({ open }: { open: (item: Work) => void }) {
+function DesignSystem({ open, dark }: { open: (item: Work) => void; dark: boolean }) {
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState('Overview')
   const [notice, setNotice] = useState(false)
-  const palette = [['Ink', '#172039'], ['Canvas', '#F5F7FB'], ['Relay blue', '#2E49D9'], ['Our team', '#EDF0FF'], ['Client', '#FFF1DB'], ['Resolved', '#E2F6ED']]
+  const palette = dark ? [['Ink', '#F2F2F2'], ['Canvas', '#000000'], ['Surface', '#0A0A0A'], ['Our team', '#1A1C36'], ['Client', '#2B1F0A'], ['Resolved', '#0D2619']] : [['Ink', '#172039'], ['Canvas', '#F5F7FB'], ['Relay blue', '#2E49D9'], ['Our team', '#EDF0FF'], ['Client', '#FFF1DB'], ['Resolved', '#E2F6ED']]
   const specimens: { title: string; node: ReactNode }[] = [
     { title: 'Button', node: <div className="flex flex-wrap gap-2"><Button variant="primary" onClick={() => setNotice(!notice)}>Toggle alert</Button><Button onClick={() => { setQuery(''); setTab('Overview'); setNotice(false) }}>Reset examples</Button></div> },
     { title: 'Input', node: <Input label="Search example" placeholder="Search by item or client" value={query} onChange={e => setQuery(e.target.value)} /> },
@@ -268,7 +270,7 @@ function Modal({ title, close, children }: { title: string; close: () => void; c
       if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus()
     }
   }, [])
-  return <dialog ref={ref} aria-labelledby={id} onCancel={e => { e.preventDefault(); close() }} onClick={e => { if (e.target === e.currentTarget) close() }} className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-[#111a2e]/55">
+  return <dialog ref={ref} aria-labelledby={id} onCancel={e => { e.preventDefault(); close() }} onClick={e => { if (e.target === e.currentTarget) close() }} className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-auto rounded-2xl border border-line bg-surface p-0 text-ink shadow-2xl backdrop:bg-[#111a2e]/55 dark:backdrop:bg-black/80">
     <div className="p-5 sm:p-6"><div className="mb-4 flex items-center justify-between gap-2"><h2 id={id} className="font-display text-xl font-extrabold tracking-tight">{title}</h2><Button className="w-11 px-0" aria-label="Close dialog" onClick={close}><Icon name="close" /></Button></div>{children}</div>
   </dialog>
 }
@@ -281,6 +283,11 @@ export default function App() {
   const [page, setPage] = useState<Page>(fromHash)
   const [editor, setEditor] = useState(() => new URLSearchParams(location.search).get('role') === 'editor')
   const [menu, setMenu] = useState(false)
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    try { localStorage.setItem('relay-theme', dark ? 'dark' : 'light') } catch {}
+  }, [dark])
   const [work, setWork] = useState(initial)
   const [selected, setSelected] = useState<number | null>(null)
   const [search, setSearch] = useState(false)
@@ -320,7 +327,7 @@ export default function App() {
     window.addEventListener('keydown', shortcut)
     return () => { clearInterval(timer); window.removeEventListener('keydown', shortcut) }
   }, [selected])
-  const nav = (label: Page, icon: IconName) => <button key={label} type="button" aria-current={page === label || (page === 'Call prep' && label === 'Clients') ? 'page' : undefined} onClick={() => go(label)} className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left font-semibold ${page === label || (page === 'Call prep' && label === 'Clients') ? 'bg-brand text-white' : 'text-muted hover:bg-canvas hover:text-ink'}`}><Icon name={icon} />{label}</button>
+  const nav = (label: Page, icon: IconName) => <button key={label} type="button" aria-current={page === label || (page === 'Call prep' && label === 'Clients') ? 'page' : undefined} onClick={() => go(label)} className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left font-semibold ${page === label || (page === 'Call prep' && label === 'Clients') ? 'bg-brand text-white dark:bg-[#242424]' : 'text-muted hover:bg-canvas hover:text-ink dark:hover:bg-hover'}`}><Icon name={icon} />{label}</button>
   return <div className="min-h-screen lg:grid lg:grid-cols-[224px_minmax(0,1fr)]">
     <aside id="workspace-nav" className={`topo relative ${menu ? 'flex' : 'hidden'} flex-col border-b border-line bg-surface text-ink lg:sticky lg:top-0 lg:flex lg:h-dvh lg:overflow-y-auto lg:border-b-0`}>
       <div className="flex min-h-17 items-center gap-3 border-b border-line px-5"><span className="grid size-9 place-items-center rounded-[10px] bg-brand text-white"><Icon name="logo" size={23} /></span><span className="font-display text-[23px] font-extrabold tracking-[-.07em]">relay<span className="text-brand">.</span></span><Button variant="quiet" className="ml-auto w-11 px-0 lg:hidden" aria-label="Close navigation" onClick={() => { setMenu(false); document.getElementById('mobile-nav-toggle')?.focus() }}><Icon name="close" /></Button></div>
@@ -332,20 +339,21 @@ export default function App() {
         <p className="mb-1 px-3 text-xs font-bold tracking-[.14em] text-muted">RESOURCES</p>
         {nav('Design system', 'system')}
       </nav>
-      <div className="mt-auto px-3.5 pt-6 pb-3.5"><div className="flex items-center gap-2.5 rounded-lg border border-line bg-canvas px-3 py-3"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#dfe6ff] text-xs font-extrabold text-[#32478b]">AM</span><div className="min-w-0"><p className="font-bold">Alex Morgan</p><p className="text-sm text-muted">{editor ? 'Editor preview' : 'Studio lead'}</p></div></div></div>
+      <div className="mt-auto px-3.5 pt-6 pb-3.5"><div className="flex items-center gap-2.5 rounded-lg border border-line bg-canvas px-3 py-3"><span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#dfe6ff] text-xs font-extrabold text-[#32478b] dark:bg-[#262626] dark:text-[#e5e5e5]">AM</span><div className="min-w-0"><p className="font-bold">Alex Morgan</p><p className="text-sm text-muted">{editor ? 'Editor preview' : 'Studio lead'}</p></div></div></div>
     </aside>
     <div className="min-w-0">
       <header className="topo relative flex min-h-17 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-line bg-surface px-3 py-2 sm:px-7">
         <div className="flex min-w-0 items-center gap-2.5"><Button id="mobile-nav-toggle" variant="secondary" className="w-11 px-0 lg:hidden" aria-expanded={menu} aria-controls="workspace-nav" aria-label="Toggle navigation" onClick={() => { if (!menu) requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('#workspace-nav button')?.focus()); setMenu(!menu) }}><Icon name="menu" /></Button><span className="hidden font-semibold text-muted sm:inline">Relay Studio</span><Icon name="right" size={14} className="hidden text-muted sm:block" /><span className="font-bold">{page}</span></div>
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <Button onClick={openSearch} aria-label="Search workspace (Control or Command K)" className="w-11 px-0 text-muted sm:w-auto sm:px-3"><Icon name="search" size={16} /><span className="hidden sm:inline">Search</span><kbd className="ml-2 hidden rounded border border-line bg-canvas px-1.5 py-0.5 font-sans text-xs text-muted md:inline">⌘ K</kbd></Button>
+          <Button onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'} className="w-11 px-0 text-muted"><Icon name={dark ? 'sun' : 'moon'} size={17} /></Button>
           <label className="relative inline-flex min-h-11 items-center rounded-lg border border-line bg-surface font-bold"><span className="sr-only">Preview workspace role</span><Icon name="clients" size={16} className="pointer-events-none absolute left-3 hidden text-brand sm:block" /><select value={editor ? 'editor' : 'lead'} onChange={e => { setEditor(e.target.value === 'editor'); setSelected(null); if (e.target.value === 'editor' && (page === 'Finance' || page === 'Hiring' || page === 'Sales')) go('Home') }} className="min-h-11 appearance-none rounded-lg pr-8 pl-3 sm:pl-9"><option value="lead">Studio lead</option><option value="editor">Editor</option></select><Icon name="down" size={14} className="pointer-events-none absolute right-2.5 text-muted" /></label>
         </div>
       </header>
       <main ref={headingRef} tabIndex={-1} className="mx-auto max-w-[1460px] px-3 py-5 outline-none sm:px-7 sm:py-7 xl:px-8">
         {editor && page !== 'Call prep' && <Alert className="mb-4" icon="clients"><strong>Editor view.</strong> You have access to Projects and Clients only.</Alert>}
-        {page === 'Home' ? <Home work={visibleWork} showCall={() => go('Call prep')} select={select} time={time} countdown={countdown} editor={editor} moment={new Date(now)} /> : page === 'Call prep' ? <CallPrep work={visibleWork} go={go} select={select} time={time} countdown={countdown} editor={editor} visibleAreas={visibleAreas} /> : page === 'Design system' ? <DesignSystem open={select} /> : visibleAreas.some(area => area.name === page) ? <AreaPage key={page} area={page} work={visibleWork} select={select} showCall={() => go('Call prep')} /> : <Card><Empty title={`${page} isn’t part of your workspace`}>Choose Home, Projects or Clients from the navigation.</Empty></Card>}
-        <footer className="mt-6 border-t border-line py-3 text-sm text-muted">Relay Studio · Your Personal workspace</footer>
+        {page === 'Home' ? <Home work={visibleWork} showCall={() => go('Call prep')} select={select} time={time} countdown={countdown} editor={editor} moment={new Date(now)} /> : page === 'Call prep' ? <CallPrep work={visibleWork} go={go} select={select} time={time} countdown={countdown} editor={editor} visibleAreas={visibleAreas} /> : page === 'Design system' ? <DesignSystem open={select} dark={dark} /> : visibleAreas.some(area => area.name === page) ? <AreaPage key={page} area={page} work={visibleWork} select={select} showCall={() => go('Call prep')} /> : <Card><Empty title={`${page} isn’t part of your workspace`}>Choose Home, Projects or Clients from the navigation.</Empty></Card>}
+        <footer className="mt-6 border-t border-line py-3 text-sm text-muted">Relay Studio · Your Workspace Space</footer>
       </main>
     </div>
     {search && <Modal title="Search workspace" close={() => setSearch(false)}><Input label="Find an item or client" placeholder="Try Northstar or invoice" autoFocus value={query} onChange={e => setQuery(e.target.value)} /><div className="mt-3 max-h-[48dvh] overflow-auto">{query.trim() && client.toLowerCase().includes(query.trim().toLowerCase()) && <Button variant="quiet" onClick={() => { setSearch(false); go('Call prep') }}>{client} client brief <Icon name="arrow" size={16} /></Button>}{(() => {

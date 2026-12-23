@@ -1,8 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @theme {
   --color-surface: #ffffff;
+  --color-hover: #161616;
   --color-danger: #a52f37;
   --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-display: 'Manrope', system-ui, sans-serif;
@@ -49,7 +52,7 @@
   }
 }
 
-/* Wiggle on the page, fine dot grid on the navigation (tinted with the brand colour) */
+/* background pattern */
 body::before, .topo::before {
   content: '';
   position: absolute;
@@ -69,3 +72,25 @@ body::before {
   opacity: 0.12;
   background: radial-gradient(circle, var(--color-brand) 0.9px, transparent 1.3px) 0 0 / 14px 14px;
 }
+
+/* Dark mode*/
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-canvas: #000000;
+  --color-surface: #0a0a0a;
+  --color-line: #262626;
+  --color-ink: #f2f2f2;
+  --color-muted: #a3a3a3;
+  --color-danger: #ff8087;
+  --color-team: #1c1c1c;
+  --color-team-ink: #e5e5e5;
+  --color-client: #2b1f0a;
+  --color-client-ink: #f2c474;
+  --color-done: #0d2619;
+  --color-done-ink: #7fd8a8;
+}
+
+[data-theme='dark'] .text-brand,
+[data-theme='dark'] .hover\:text-brand:hover { color: #95a5ff; }
+[data-theme='dark'] body::before { background: #808080; }
+[data-theme='dark'] .topo::before { background: radial-gradient(circle, #808080 0.9px, transparent 1.3px) 0 0 / 14px 14px; }
